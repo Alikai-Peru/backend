@@ -21,6 +21,14 @@ const esquema = z.object({
   ADMIN_EMAIL: z.string().email().default("admin@alikaiperu.org"),
   ADMIN_PASSWORD: z.string().min(8).default("Alikai2026!"),
   ADMIN_NOMBRE: z.string().default("Administrador Alikai"),
+  /**
+   * Secreto compartido con el frontend. Si la petición lo trae, la API confía
+   * en la IP del visitante que envía el servidor de Next para los límites.
+   */
+  PROXY_CLAVE: z
+    .string()
+    .min(32, "PROXY_CLAVE debe tener al menos 32 caracteres")
+    .optional(),
 });
 
 const resultado = esquema.safeParse(process.env);

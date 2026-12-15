@@ -54,11 +54,8 @@ rutasContacto.post("/", validarCuerpo(crearMensajeSchema), async (req, res) => {
     select: { id: true, creadoEn: true },
   });
 
-  /**
-   * TODO (Alikai): notificar al equipo por correo cuando llega un mensaje.
-   * El registro ya queda guardado en la base de datos, así que ningún mensaje
-   * se pierde mientras se integra el envío de correos.
-   */
+  // El equipo ve el mensaje nuevo en el panel (Admin → Contactos), que avisa
+  // de los mensajes sin leer. No se envían correos.
 
   res.status(201).json({
     ok: true,
